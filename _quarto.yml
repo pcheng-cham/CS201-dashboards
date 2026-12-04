@@ -15,6 +15,9 @@ website:
       - href: https://pcheng-cham.github.io/
         text: My Main Page
         icon: house-door
+      - eggs.qmd
+        text: Eggs Pricing Meme
+        icon: egg-fill
         
 page-footer:
     background: info
