@@ -16,8 +16,8 @@ website:
         text: My Main Page
         icon: house-door
       - eggs.qmd
-        text: Eggs Pricing Meme
         icon: egg-fill
+        text: Eggs Pricing 
         
 page-footer:
     background: info
