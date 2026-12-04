@@ -12,6 +12,7 @@ website:
       # - penguins.qmd  # removed for Candy Dashboard assignment
       - candy.qmd
         # text: Candy Dashboard  # ASK WHY THIS DOESNT WORK
+      - eggs.qmd
       - href: https://pcheng-cham.github.io/
         text: My Main Page
         icon: house-door
