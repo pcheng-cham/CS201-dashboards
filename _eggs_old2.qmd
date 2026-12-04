@@ -5,6 +5,8 @@ date: "11/2/26"
 format:
   dashboard:
     theme: quartz
+draft: true
+search: false
 ---
 
 ```{r, echo = FALSE, warning = FALSE, message = FALSE}

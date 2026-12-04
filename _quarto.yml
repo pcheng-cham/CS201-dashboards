@@ -12,10 +12,14 @@ website:
       # - penguins.qmd  # removed for Candy Dashboard assignment
       - candy.qmd
         # text: Candy Dashboard  # ASK WHY THIS DOESNT WORK
-      - eggs.qmd
       - href: https://pcheng-cham.github.io/
         text: My Main Page
         icon: house-door
+        
+page-footer:
+    background: info
+    left: (NOT) Copyrighted by the Flying Spaghetti Monster in Space
+    right: Powered by the numerous unpaid, overworked hamsters on their running wheels
 
 format:
   html:
