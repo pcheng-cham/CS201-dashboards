@@ -11,13 +11,16 @@ website:
       - about.qmd
       # - penguins.qmd  # removed for Candy Dashboard assignment
       - candy.qmd
+        icon: basket
+      #  href: https://pcheng-cham.github.io/CS201-dashboards/candy.html
+        target: blank  # opens in new window
         # text: Candy Dashboard  # ASK WHY THIS DOESNT WORK
+      - href: https://pcheng-cham.github.io/CS201-dashboards/eggs.html
+        icon: egg-fill
+        text: Eggs Pricing
       - href: https://pcheng-cham.github.io/
         text: My Main Page
         icon: house-door
-      - eggs.qmd
-        icon: egg-fill
-        text: Eggs Pricing 
         
 page-footer:
     background: info
