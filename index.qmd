@@ -9,6 +9,8 @@ format: html
 
 - <a href="https://pcheng-cham.github.io/CS201-dashboards/candy.html" target="_blank">Assignment 8 (a candy-themed dashboard)</a>
 
+- <a href="https://pcheng-cham.github.io/CS201-dashboards/eggs.html" target="_blank">Final Dashboard Project (a egg-price themed dashboard)</a>
+
 ## Here are some sample projects I used as references:
 
 - <a href="https://pcheng-cham.github.io/CS201-dashboards/penguins.html" target="_blank">Palmer Penguins (a bare-bones penguin-themed dashboard)</a>

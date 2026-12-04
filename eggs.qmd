@@ -230,8 +230,7 @@ Conclusion: Even though your paycheck increased, you actually lost \$900 in buyi
 
 # P-ABOUT
 
-**Your topic and why you chose it:\**
-I didn't know which one to pick, so I had someone narrow down a bunch of choices I came up with and ended up with one with an actual dataset to work with.\
+\*\*Your topic and why you chose it:\*\* I didn't know which one to pick, so I had someone narrow down a bunch of choices I came up with and ended up with one with an actual dataset to work with.\
 Also, other topics I found interesting were already being covered ad infinitum/lack (public?) data/too convoluted to get into for me due to lack of knowledge and experience
 
 **Quick overview of your dataset (where it came from, what it contains):**\
