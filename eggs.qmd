@@ -441,7 +441,7 @@ list(
   icon = "egg",
   color = "primary",
   # value = nrow(candy),
-  value = max(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE)
+  value = round(max(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE), 2)
 )
 ```
 
