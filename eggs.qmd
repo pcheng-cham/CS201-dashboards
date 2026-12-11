@@ -464,7 +464,8 @@ list(
 )
 ```
 
-```{r}
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+
 eggPricePercentGreaterThanCPITotalCount <- sum(
   eggs_cleanData$percentComparedToOriginalValue > cpi_cleanData$percentComparedToOriginalValue[match(eggs_cleanData$observation_date, cpi_cleanData$observation_date)],
   na.rm = TRUE
@@ -474,9 +475,6 @@ eggPricePercentGreaterThanCPITotalCount <- sum(
 ```{r}
 #| content: valuebox
 #| title: "Total Number of times Egg Price (%) > CPI (%)"
-
-
-
 
 list(
   icon = "trophy",
