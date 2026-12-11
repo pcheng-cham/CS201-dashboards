@@ -472,7 +472,7 @@ eggPricePercentGreaterThanCPITotalCount <- sum(
 
 ```{r}
 #| content: valuebox
-#| title: "Total Number of times Egg Price (%) > CPI (%)"
+#| title: "Total Number of times Egg Price (%) > CPI (%) between 9/1/2016 - 9/1/2026"
 
 list(
   icon = "trophy",
@@ -490,7 +490,7 @@ eggPriceGreaterThanBeefPriceTotalCount <- sum(
 
 ```{r}
 #| content: valuebox
-#| title: "Total Number of times Egg Price ($) > Beef ($)"
+#| title: "Total Number of times Egg Price ($) > Beef ($) between 9/1/2016 - 9/1/2026"
 
 list(
   icon = "award",
