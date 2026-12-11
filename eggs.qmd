@@ -447,7 +447,7 @@ list(
 
 ```{r}
 #| content: valuebox
-#| title: "Highest Price of Eggs between 9/1/2016 - 9/1/2026"
+#| title: "Lowest Price of Eggs between 9/1/2016 - 9/1/2026"
 
 list(
   icon = "egg-fill",
