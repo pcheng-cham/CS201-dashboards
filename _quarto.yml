@@ -10,7 +10,7 @@ website:
         text: Home
       - href: about.qmd
       # - penguins.qmd  # removed for Candy Dashboard assignment
-      - href: candy.qmd
+      - href: https://pcheng-cham.github.io/CS201-dashboards/candy.html
         icon: basket
       #  href: https://pcheng-cham.github.io/CS201-dashboards/candy.html
         # text: Candy Dashboard  # ASK WHY THIS DOESNT WORK
