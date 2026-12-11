@@ -291,8 +291,6 @@ ggplotly(percentChangePlot, tooltip = "text") #%>%
 #          )
 ```
 
-## Row 2
-
 ```{r}
 #| title: "Item Price Change"
 # plot 2; linegraph comparing price change since specific start date
