@@ -464,38 +464,52 @@ list(
 
 ```{r, echo = FALSE, warning = FALSE, message = FALSE}
 
-eggPricePercentGreaterThanCPITotalCount <- sum(
-  eggs_cleanData$percentComparedToOriginalValue > cpi_cleanData$percentComparedToOriginalValue[match(eggs_cleanData$observation_date, cpi_cleanData$observation_date)],
+# ### for gerather than only
+# eggPricePercentGreaterThanCPITotalCount <- sum(
+#   eggs_cleanData$percentComparedToOriginalValue > cpi_cleanData$percentComparedToOriginalValue[match(eggs_cleanData$observation_date, cpi_cleanData$observation_date)],
+#   na.rm = TRUE
+# )
+
+### for greateer than OR equal to; ROUNDS FIRST, then compares for greaher than or equal to
+eggPricePercentGreaterOrEqualToCPITotalCount <- sum(
+  round(eggs_cleanData$percentComparedToOriginalValue, 2) >= round(cpi_cleanData$percentComparedToOriginalValue[match(eggs_cleanData$observation_date, groundbeef_cleanData$observation_date)], 2),
   na.rm = TRUE
 )
 ```
 
 ```{r}
 #| content: valuebox
-#| title: "Total Number of times Egg Price (%) > CPI (%) between 9/1/2016 - 9/1/2026"
+#| title: "Total Number of times Egg Price (%) ≥ CPI (%) between 9/1/2016 - 9/1/2026"
 
 list(
   icon = "trophy",
   color = "info",
-  value = eggPricePercentGreaterThanCPITotalCount # number of rows in candy dataset (85)
+  value = eggPricePercentGreaterOrEqualToCPITotalCount # number of rows in candy dataset (85)
 )
 ```
 
 ```{r, echo = FALSE, warning = FALSE, message = FALSE}
-eggPriceGreaterThanBeefPriceTotalCount <- sum(
-  eggs_cleanData$perPurchaseUnitPrice > groundbeef_cleanData$perPurchaseUnitPrice[match(eggs_cleanData$observation_date, groundbeef_cleanData$observation_date)],
+# # ### for gerather than only
+# eggPriceGreaterThanBeefPriceTotalCount <- sum(
+#   eggs_cleanData$perPurchaseUnitPrice > groundbeef_cleanData$perPurchaseUnitPrice[match(eggs_cleanData$observation_date, groundbeef_cleanData$observation_date)],
+#   na.rm = TRUE
+# )
+
+### for greateer than OR equal to; ROUNDS FIRST, then compares for greaher than or equal to
+eggPriceGreaterOrEqualBeefTotalCount <- sum(
+  round(eggs_cleanData$perPurchaseUnitPrice, 2) >= round(groundbeef_cleanData$perPurchaseUnitPrice[match(eggs_cleanData$observation_date, groundbeef_cleanData$observation_date)], 2),
   na.rm = TRUE
 )
 ```
 
 ```{r}
 #| content: valuebox
-#| title: "Total Number of times Egg Price ($) > Beef ($) between 9/1/2016 - 9/1/2026"
+#| title: "Total Number of times Egg Price ($) ≥ Beef ($) between 9/1/2016 - 9/1/2026"
 
 list(
   icon = "award",
   color = "danger",
-  value = eggPriceGreaterThanBeefPriceTotalCount
+  value = eggPriceGreaterOrEqualBeefTotalCount
 )
 ```
 
