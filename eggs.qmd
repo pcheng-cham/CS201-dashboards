@@ -441,7 +441,11 @@ list(
   icon = "egg",
   color = "primary",
   # value = nrow(candy),
-  value = round(max(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE), 2)
+  value = sprintf("$%.2f",
+                  round(
+                    max(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE),
+                    2)
+  )
 )
 ```
 
@@ -452,7 +456,11 @@ list(
 list(
   icon = "egg-fill",
   color = "success",
-  value = round(min(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE), 2)
+  value = sprintf("$%.2f",
+                  round(
+                    min(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE),
+                    2)
+                  )
 )
 ```
 
