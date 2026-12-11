@@ -7,8 +7,9 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: Home
+        text: Dashboard Home
       - href: about.qmd
+        text: About
       # - penguins.qmd  # removed for Candy Dashboard assignment
       - href: candy.qmd
         icon: basket
@@ -19,8 +20,8 @@ website:
         icon: egg-fill
         text: Eggs Pricing
       - href: https://pcheng-cham.github.io/
-        text: My Main Page
         icon: house-door
+        text: My Main Page
         target: blank  # opens in new window
 
 ### DOES NOT WORK IN DASHBOARD FORMAT
