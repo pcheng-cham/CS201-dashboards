@@ -178,119 +178,71 @@ body {
 </style>
 ```
 
+::: {style="font-size: 0.8rem;"}
 **This project, presentation, or work (however one interprets it as) incorporates third-party materials used for informational and educational reference purposes only.\
-All copyrights, trademarks, and other intellectual property rights remain the property of their respective owners.**
+All copyrights, trademarks, and other intellectual property rights remain the property of their respective owners.**<br>
 
-About this site
+**About this dashboard**
 
-Requirements: <https://abcamp.github.io/dashboard_project.html>
+This dashboard tracks how prices for everyday items like milk, coffee, beef, and gasoline, compare to one another, with more of an emphasis on eggs, and have risen alongside the Consumer Price Index (CPI).
 
-Data source/credit: <https://fred.stlouisfed.org/>
+**Overview**
 
-- about data/data source itself (details)
+Requirements for this assignment: <https://abcamp.github.io/dashboard_project.html>
 
-- NOTES: milk data doesn't start until 2018-04-01
+**Data source/credit:** <https://fred.stlouisfed.org/>
 
-- missing coffee data for the following dates: 2018-06-01 \~ 2018-08-01, 2018-10-01 \~ 2019-10-01
+- All datasets used on this dashboard are sourced from the Federal Reserve Economic Data (FRED), maintained by the Federal Reserve Bank of St. Louis. A few gaps of data that may affect comparisons:
 
-- missing data for ALL goods OTHER THAN GASOLINE for 2025-10-01
+  - milk data doesn't start until 2018-04-01.
 
-Overview (idk what order)
+  - missing coffee data for the following dates: 2018-06-01 \~ 2018-08-01, 2018-10-01 \~ 2019-10-01
 
-what's in the page (idk what order)
+  - missing data for ALL goods OTHER THAN GASOLINE for 2025-10-01.
 
-why I chose this topic: other topics I found interesting were already being covered ad infinitum/lack (public?) data/too convoluted to get into for me due to lack of knowledge and experience
+- Initial date of data usage (9/1/26) will be the main comparison to the rest of the following dates.
 
-explain what consumer price index (CPI) is: a measure of the average change over time in the prices urban consumers pay for a basket of goods and services, such as housing, food, transportation, and medical care (<https://www.bls.gov/cpi/>)
+**What's on the Page**
 
-How It Is Used:
+- Graph 1: Percent change vs. CPI: Compares how fast eggs and other staples climbed relative to overall CPI.
 
-- Tracking inflation: Percentage changes in CPI show how fast consumer prices rise or fall (<https://www.fidelity.com/learning-center/trading-investing/what-is-cpi>)
+- Graph 2: Raw dollar prices: Shows sticker prices without indexing, since \$5 feels different from "+40%."
 
-- Adjusting payments and brackets: It helps adjust Social Security benefits, union wages, federal tax brackets, and poverty thresholds for inflation (<https://www.irp.wisc.edu/resources/what-is-the-consumer-price-index-and-how-is-it-used/>)
+- Graph 3: Diverging bar chart: Summarizes average percent change from start year to end year. Even with occasional dips, overall prices drift upward. When CPI rises faster than a specific item, that item has gotten relatively easier on your budget; when the item outruns CPI, it hurts more.
 
-- Guiding policy and markets: Policymakers, including the Federal Reserve, and investors watch CPI reports to assess economic conditions and interest rate pressures. (<https://www.cmegroup.com/education/courses/learn-about-key-economic-events/understanding-consumer-price-index-and-producer-price-index>)
+**What is CPI?**
 
-Related terms: Cost-of-living index (closely related, though distinct in scope), Personal Consumption Expenditures (PCE) price index, Producer Price Index (PPI).
-
-Example:
-
-Checking if your raise would actually cover rising costs
-
-You earn \$60,000 a year, and you get a 2% raise; your pay is now \$61,200.\
-Meanwhile, the annual CPI rises by 3.5%.
-
-What CPI tells you: Your salary needed to grow by 3.5% to \$62,100 to afford the exact same lifestyle as last year.
-
-Conclusion: Even though your paycheck increased, you actually lost \$900 in buying power because everyday prices grew faster than your pay.
-
-**TLDR: some graphs are basically a visual representation of what a BLS inflation calculator could display to translate old prices into today's dollars.**
-
-"This \[project/presentation/work\] incorporates third-party materials used for \[informational/educational/reference\] purposes only. All copyrights, trademarks, and other intellectual property rights remain the property of their respective owners."
-
-# P-ABOUT
-
-\*\*Your topic and why you chose it:\*\* I didn't know which one to pick, so I had someone narrow down a bunch of choices I came up with and ended up with one with an actual dataset to work with.\
-Also, other topics I found interesting were already being covered ad infinitum/lack (public?) data/too convoluted to get into for me due to lack of knowledge and experience
-
-**Quick overview of your dataset (where it came from, what it contains):**\
-Federal Reserve Economic Data (FRED), is an online database consisting of hundreds of thousands of economic data time series from scores of national, international, public, and private sources, created and maintained by the Research Division at the Federal Reserve Bank of St. Louis (<https://fred.stlouisfed.org/>).
-
-**Consumer price index (CPI)**: a measure of the average change over time in the prices urban consumers pay for a basket of goods and services, such as housing, food, transportation, and medical care (<https://www.bls.gov/cpi/>)
+The Consumer Price Index (CPI) tracks average price changes over time for a typical set of goods and services bought by urban households, including housing, food, transportation, and medical care (U.S. Bureau of Labor Statistics, n.d.).
 
 **How It Is Used:**
 
-- Tracking inflation: Percentage changes in CPI show how fast consumer prices rise or fall (<https://www.fidelity.com/learning-center/trading-investing/what-is-cpi>)
+- Tracking inflation: Percentage changes in CPI show how fast consumer prices rise or fall (Fidelity Viewpoints, 2026).
 
-- Adjusting payments and brackets: It helps adjust Social Security benefits, union wages, federal tax brackets, and poverty thresholds for inflation (<https://www.irp.wisc.edu/resources/what-is-the-consumer-price-index-and-how-is-it-used/>)
+- Adjusting payments and thresholds: It helps adjust Social Security benefits, union wages, and poverty thresholds for inflation (Institute for Research on Poverty, n.d.).
 
-- Guiding policy and markets: Policymakers, including the Federal Reserve, and investors watch CPI reports to assess economic conditions and interest rate pressures. (<https://www.cmegroup.com/education/courses/learn-about-key-economic-events/understanding-consumer-price-index-and-producer-price-index>)
+- Guiding policy and markets: Policymakers, including the Federal Reserve, and investors watch CPI reports to assess economic conditions and interest rate pressures (CME Group, n.d.).
 
-- **GO TO FIRST PAGE FOR EXAMPLE IF TIME ALLOWS**
+Related terms: Cost-of-living index (closely related, though distinct in scope), Personal Consumption Expenditures (PCE) price index, Producer Price Index (PPI).
 
-**Notes about the data specifically:**
+**CPI usage example:**
 
-- milk data doesn't start until 2018-04-01
+Checking if your raise would actually cover rising costs.
 
-- missing coffee data for the following date(s) (and/or ranges):
+- Your salary is \$60,000, and you receive a 2% raise to \$61,200, while the annual CPI rises by 3.5%.
 
-  - 2018-06-01 \~ 2018-08-01
+- Keeping the same buying power would need \$62,100, so even with a bigger paycheck, you would still be \$900 behind what was needed.
 
-  - 2018-10-01 \~ 2019-10-01
+- Conclusion: Even though your paycheck increased, you actually lost \$900 in buying power because everyday prices grew faster than your pay.
 
-- missing data for ALL goods OTHER THAN GASOLINE for 2025-10-01
+**References:**
 
-**Main visualizations**
+CME Group. (n.d.). *Understanding Consumer Price Index and Producer Price Index*. https://www.cmegroup.com/education/courses/learn-about-key-economic-events/understanding-consumer-price-index-and-producer-price-index\
+Fidelity Viewpoints. (2026, December 10). *The CPI report: Why it matters to investors*. Fidelity. https://www.fidelity.com/learning-center/trading-investing/what-is-cpi\
+Institute for Research on Poverty. (n.d.). *What is the consumer price index and how is it used?* University of Wisconsin–Madison. https://www.irp.wisc.edu/resources/what-is-the-consumer-price-index-and-how-is-it-used/\
+U.S. Bureau of Labor Statistics. (n.d.). *Consumer Price Index home*. U.S. Department of Labor. bls.gov
+:::
 
-- Explain what each section or chart shows and why it’s meaningful
-
-  1.  to see how the % increase of price of eggs compared to the % increase of CPI, as well as other commonly bought goods
-  2.  to see non-relative prices, and solely just raw \$ amount; perception of cost is different when looking at raw \$ amount vs % increase, as well as compared to CPI
-  3.  diverging horizontal bar chart displaying average % change in price from start year to end year
-      - shows that inflation, even if it dips occasionally, continues to rise as time passes
-
-      - however, also shows that because the CPI is higher, relative to the listed items, buying them now compared to the original year of comparison is considered better
-
-      - tldr: higher % difference = bad for spenders, low/negative % difference of CPI = good if % difference of CPI is higher than the % difference of the good, then it's a (relatively) good time to buy it, and vice versa
-
-- Highlight one or two interesting findings, trends, takeaways, or features
-
-  - The woes of eggs being ridiculously expensive compared to both the CPI and relative to its price in the past + other goods even overtaking beef prices at one point) were not unfounded.
-
-**Wrap-up**
-
-- What you learned while building the dashboard
-
-  - know when to stop working; spending too much time for minimal gain/"reward"
-
-- Anything you’d improve or explore next time
-
-  - learn more about what kind of visualizations matter to people to be able to come up with more topics to explore
-
-**This project, presentation, or work (however one interprets it as) incorporates third-party materials used for informational and educational reference purposes only.\
-All copyrights, trademarks, and other intellectual property rights remain the property of their respective owners.**
-
-# Graph 1
+# Graph 1 + 2 (item prices)
 
 ## Row 1
 
@@ -339,7 +291,7 @@ ggplotly(percentChangePlot, tooltip = "text") #%>%
 #          )
 ```
 
-# Graph 2
+## Row 2
 
 ```{r}
 #| title: "Item Price Change"
@@ -393,7 +345,7 @@ ggplotly(percentChangePlot, tooltip = "text") #%>%
 #          )
 ```
 
-# Graph 3
+# Graph 3 (average change %)
 
 ```{r, echo = FALSE, warning = FALSE, message = FALSE}
 
@@ -483,46 +435,63 @@ ggplotly(percentDifferencePlot, tooltip = "text") %>%
 
 ```{r}
 #| content: valuebox
-#| title: "A"
+#| title: "Highest Price of Eggs between 9/1/2016 - 9/1/2026"
 
 list(
   icon = "egg",
   color = "primary",
   # value = nrow(candy),
-  value = 3.1 # number of rows in candy dataset (85)
+  value = max(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE)
 )
 ```
 
 ```{r}
 #| content: valuebox
-#| title: "B"
+#| title: "Highest Price of Eggs between 9/1/2016 - 9/1/2026"
 
 list(
   icon = "egg-fill",
   color = "success",
-  value = 41 # number of rows in candy dataset (85)
+  value = round(min(eggs_cleanData$perPurchaseUnitPrice, na.rm = TRUE), 2)
+)
+```
+
+```{r}
+eggPricePercentGreaterThanCPITotalCount <- sum(
+  eggs_cleanData$percentComparedToOriginalValue > cpi_cleanData$percentComparedToOriginalValue[match(eggs_cleanData$observation_date, cpi_cleanData$observation_date)],
+  na.rm = TRUE
 )
 ```
 
 ```{r}
 #| content: valuebox
-#| title: "C"
+#| title: "Total Number of times Egg Price (%) > CPI (%)"
+
+
+
 
 list(
-  icon = "egg-fried",
+  icon = "trophy",
   color = "info",
-  value = 59 # number of rows in candy dataset (85)
+  value = eggPricePercentGreaterThanCPITotalCount # number of rows in candy dataset (85)
+)
+```
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+eggPriceGreaterThanBeefPriceTotalCount <- sum(
+  eggs_cleanData$perPurchaseUnitPrice > groundbeef_cleanData$perPurchaseUnitPrice[match(eggs_cleanData$observation_date, groundbeef_cleanData$observation_date)],
+  na.rm = TRUE
 )
 ```
 
 ```{r}
 #| content: valuebox
-#| title: "D"
+#| title: "Total Number of times Egg Price ($) > Beef ($)"
 
 list(
   icon = "award",
   color = "danger",
-  value = 26 # number of rows in candy dataset (85)
+  value = eggPriceGreaterThanBeefPriceTotalCount
 )
 ```
 
@@ -573,6 +542,8 @@ candySorted %>%
 # install.packages("DT")
 
 library(DT)
+
+### RAW DATA TABLES
 
 # Combine two datasets with an identifier column
 dupe_total_cleanData <- total_cleanData %>%

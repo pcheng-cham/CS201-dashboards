@@ -8,12 +8,11 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: about.qmd
       # - penguins.qmd  # removed for Candy Dashboard assignment
-      - candy.qmd
+      - href: candy.qmd
         icon: basket
       #  href: https://pcheng-cham.github.io/CS201-dashboards/candy.html
-        target: blank  # opens in new window
         # text: Candy Dashboard  # ASK WHY THIS DOESNT WORK
       - href: https://pcheng-cham.github.io/CS201-dashboards/eggs.html
         icon: egg-fill
@@ -21,6 +20,7 @@ website:
       - href: https://pcheng-cham.github.io/
         text: My Main Page
         icon: house-door
+        target: blank  # opens in new window
 
 ### DOES NOT WORK IN DASHBOARD FORMAT
 # page-footer:

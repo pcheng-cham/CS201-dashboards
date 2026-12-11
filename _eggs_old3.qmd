@@ -1,0 +1,609 @@
+---
+title: "Eggs Pricing Meme"
+author: "P Cheng"
+date: "11/2/26"
+format:
+  dashboard:
+    theme:
+      - yeti
+      - custom.scss # does not work; using inline root style to apply custom theme
+# https://bootswatch.com/
+draft: true
+search: false
+---
+
+```{=html}
+<style>
+:root {
+  --bs-primary: #e99002;
+  --bs-primary-rgb: 233, 144, 2;
+  --bs-link-color: #e99002;
+  --bs-link-hover-color: #ba7302;
+}
+
+.navbar, .quarto-dashboard .navbar {
+  background-color: #e99002 !important;
+}
+
+.navbar-brand, .navbar-nav .nav-link {
+  color: #ffffff !important;
+}
+
+/* Active Header 1 tab in the dashboard navbar */
+.navbar-nav .nav-link.active,
+.navbar-nav .show > .nav-link {
+  background-color: #fde8c8 !important; /* Very light tint of #e99002 */
+  color: #7a4b00 !important;            /* Dark amber text for high contrast */
+  border-radius: 4px;
+}
+
+.nav-tabs .nav-link.active, .card-header {
+  border-color: #e99002 !important;
+}
+</style>
+```
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+
+### packages/library
+library(tidyverse)
+library(plotly)
+library(dplyr)
+```
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+
+### read in data, should not show up on dashboard
+
+eggs_rawData <- read_csv("data/eggs_APU0000708111.csv")
+# eggs_rawData
+eggs_cleanData <- eggs_rawData %>%
+  ### only using only 10 years + 1 month (121 months) worth of data
+  ### maybe only use 10 years instead?? not sure if it's better to start and end on the same month
+  ### ALSO DON'T USE    filter(cumsum(observation_date == "2016-09-01") >= 1)
+  ###                   filter(observation_date != "2026-10-01") %>%
+  ### GOOGLE WHY IF FORGOTTEN; it's a "row-position" trick via conditional check that uses binary, but will fail if "2016-09-01" entry doesn't exist and will delete rest of entries
+  filter(observation_date >= "2016-09-01",
+         observation_date <= "2026-09-01") %>%
+# nrow(eggs_cleanData)
+  
+  ### adding item label to be able to sort data within graph
+  mutate(item = "eggs") %>%
+  
+  ### normalize price column name
+  rename(perPurchaseUnitPrice = APU0000708111) %>%
+  
+  ##### DO PERCENTAGE CHANGE:
+  ### ((current - first) / first) * 100
+  ###             OR
+  ### ((current / first) - 1) * 100
+  ###
+  ###
+  ### DO NOT DO RATIO:
+  ### current / first
+  mutate(percentComparedToOriginalValue =
+           ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+# eggs_cleanData
+
+##### NOTICE: data recording started in 2018-04-01
+milk_rawData <- read_csv("data/milk_APU0000FJ1101.csv")
+milk_cleanData <- milk_rawData %>%
+  filter(observation_date >= "2016-09-01",
+         observation_date <= "2026-09-01") %>%
+  mutate(item = "milk") %>%
+  rename(perPurchaseUnitPrice = APU0000FJ1101) %>%
+  mutate(percentComparedToOriginalValue =
+           ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+
+bread_rawData <- read_csv("data/bread_APU0000702111.csv")
+bread_cleanData <- bread_rawData %>%
+  filter(observation_date >= "2016-09-01",
+         observation_date <= "2026-09-01") %>%
+  mutate(item = "bread") %>%
+  rename(perPurchaseUnitPrice = APU0000702111) %>%
+  mutate(percentComparedToOriginalValue =
+           ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+
+coffee_rawData <- read_csv("data/coffee_APU0000717311.csv")
+coffee_cleanData <- coffee_rawData %>%
+  filter(observation_date >= "2016-09-01",
+         observation_date <= "2026-09-01") %>%
+  mutate(item = "coffee") %>%
+  rename(perPurchaseUnitPrice = APU0000717311) %>%
+  mutate(percentComparedToOriginalValue =
+           ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+
+groundbeef_rawData <- read_csv("data/groundbeef_APU0000703112.csv")
+groundbeef_cleanData <- groundbeef_rawData %>%
+  filter(observation_date >= "2016-09-01",
+         observation_date <= "2026-09-01") %>%
+  mutate(item = "groundbeef") %>%
+  rename(perPurchaseUnitPrice = APU0000703112) %>%
+  mutate(percentComparedToOriginalValue =
+           ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+
+gasoline_rawData <- read_csv("data/gasoline_APU000074714.csv")
+gasoline_cleanData <- gasoline_rawData %>%
+  filter(observation_date >= "2016-09-01",
+         observation_date <= "2026-09-01") %>%
+  mutate(item = "gasoline") %>%
+  rename(perPurchaseUnitPrice = APU000074714) %>%
+  mutate(percentComparedToOriginalValue =
+           ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+
+cpi_rawData <- read_csv("data/cpi_AUCSL_PC1.csv")
+cpi_cleanData <- cpi_rawData %>%
+  filter(observation_date >= "2016-09-01",
+         observation_date <= "2026-09-01") %>%
+  mutate(item = "cpi") %>%
+  rename(perPurchaseUnitPrice = CPIAUCSL_PC1) %>%
+  mutate(percentComparedToOriginalValue =
+           ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+
+### combining all datasets
+total_cleanData <- bind_rows(eggs_cleanData, milk_cleanData, bread_cleanData, coffee_cleanData, groundbeef_cleanData, gasoline_cleanData, cpi_cleanData)
+# nrow(total_cleanData)
+
+# maintains as dates
+total_cleanData <- total_cleanData %>%
+  mutate(observation_date = as.Date(observation_date))
+
+# candy <- candy |>
+#   mutate(type =
+#                 case_when(
+#                           chocolate & fruity ~ "both", # ORDER MATTERS
+#                           chocolate ~ "chocolate",
+#                           fruity ~ "fruity",
+#                           .default = "other"
+#                           )
+#          )
+
+# count(candy, type)
+```
+
+# ABOUT
+
+```{=html}
+<style>
+body {
+  background-image: url("media/eggcreature.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Make dashboard cards semi-transparent so the background shows through */
+.card {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(4px);
+}
+</style>
+```
+
+**This project, presentation, or work (however one interprets it as) incorporates third-party materials used for informational and educational reference purposes only.\
+All copyrights, trademarks, and other intellectual property rights remain the property of their respective owners.**
+
+About this site
+
+Requirements: <https://abcamp.github.io/dashboard_project.html>
+
+Data source/credit: <https://fred.stlouisfed.org/>
+
+- about data/data source itself (details)
+
+- NOTES: milk data doesn't start until 2018-04-01
+
+- missing coffee data for the following dates: 2018-06-01 \~ 2018-08-01, 2018-10-01 \~ 2019-10-01
+
+- missing data for ALL goods OTHER THAN GASOLINE for 2025-10-01
+
+Overview (idk what order)
+
+what's in the page (idk what order)
+
+why I chose this topic: other topics I found interesting were already being covered ad infinitum/lack (public?) data/too convoluted to get into for me due to lack of knowledge and experience
+
+explain what consumer price index (CPI) is: a measure of the average change over time in the prices urban consumers pay for a basket of goods and services, such as housing, food, transportation, and medical care (<https://www.bls.gov/cpi/>)
+
+How It Is Used:
+
+- Tracking inflation: Percentage changes in CPI show how fast consumer prices rise or fall (<https://www.fidelity.com/learning-center/trading-investing/what-is-cpi>)
+
+- Adjusting payments and brackets: It helps adjust Social Security benefits, union wages, federal tax brackets, and poverty thresholds for inflation (<https://www.irp.wisc.edu/resources/what-is-the-consumer-price-index-and-how-is-it-used/>)
+
+- Guiding policy and markets: Policymakers, including the Federal Reserve, and investors watch CPI reports to assess economic conditions and interest rate pressures. (<https://www.cmegroup.com/education/courses/learn-about-key-economic-events/understanding-consumer-price-index-and-producer-price-index>)
+
+Related terms: Cost-of-living index (closely related, though distinct in scope), Personal Consumption Expenditures (PCE) price index, Producer Price Index (PPI).
+
+Example:
+
+Checking if your raise would actually cover rising costs
+
+You earn \$60,000 a year, and you get a 2% raise; your pay is now \$61,200.\
+Meanwhile, the annual CPI rises by 3.5%.
+
+What CPI tells you: Your salary needed to grow by 3.5% to \$62,100 to afford the exact same lifestyle as last year.
+
+Conclusion: Even though your paycheck increased, you actually lost \$900 in buying power because everyday prices grew faster than your pay.
+
+**TLDR: some graphs are basically a visual representation of what a BLS inflation calculator could display to translate old prices into today's dollars.**
+
+"This \[project/presentation/work\] incorporates third-party materials used for \[informational/educational/reference\] purposes only. All copyrights, trademarks, and other intellectual property rights remain the property of their respective owners."
+
+# P-ABOUT
+
+**Your topic and why you chose it:** I didn't know which one to pick, so I had someone narrow down a bunch of choices I came up with and ended up with one with an actual dataset to work with.\
+Also, other topics I found interesting were already being covered ad infinitum/lack (public?) data/too convoluted to get into for me due to lack of knowledge and experience
+
+**Quick overview of your dataset (where it came from, what it contains):**\
+Federal Reserve Economic Data (FRED), is an online database consisting of hundreds of thousands of economic data time series from scores of national, international, public, and private sources, created and maintained by the Research Division at the Federal Reserve Bank of St. Louis (<https://fred.stlouisfed.org/>).
+
+**Consumer price index (CPI)**: a measure of the average change over time in the prices urban consumers pay for a basket of goods and services, such as housing, food, transportation, and medical care (<https://www.bls.gov/cpi/>)
+
+**How It Is Used:**
+
+- Tracking inflation: Percentage changes in CPI show how fast consumer prices rise or fall (<https://www.fidelity.com/learning-center/trading-investing/what-is-cpi>)
+
+- Adjusting payments and brackets: It helps adjust Social Security benefits, union wages, federal tax brackets, and poverty thresholds for inflation (<https://www.irp.wisc.edu/resources/what-is-the-consumer-price-index-and-how-is-it-used/>)
+
+- Guiding policy and markets: Policymakers, including the Federal Reserve, and investors watch CPI reports to assess economic conditions and interest rate pressures. (<https://www.cmegroup.com/education/courses/learn-about-key-economic-events/understanding-consumer-price-index-and-producer-price-index>)
+
+- **GO TO FIRST PAGE FOR EXAMPLE IF TIME ALLOWS**
+
+**Notes about the data specifically:**
+
+- milk data doesn't start until 2018-04-01
+
+- missing coffee data for the following date(s) (and/or ranges):
+
+  - 2018-06-01 \~ 2018-08-01
+
+  - 2018-10-01 \~ 2019-10-01
+
+- missing data for ALL goods OTHER THAN GASOLINE for 2025-10-01
+
+**Main visualizations**
+
+- Explain what each section or chart shows and why it’s meaningful
+
+  1.  to see how the % increase of price of eggs compared to the % increase of CPI, as well as other commonly bought goods
+  2.  to see non-relative prices, and solely just raw \$ amount; perception of cost is different when looking at raw \$ amount vs % increase, as well as compared to CPI
+  3.  diverging horizontal bar chart displaying average % change in price from start year to end year
+      - shows that inflation, even if it dips occasionally, continues to rise as time passes
+
+      - however, also shows that because the CPI is higher, relative to the listed items, buying them now compared to the original year of comparison is considered better
+
+      - tldr: higher % difference = bad for spenders, low/negative % difference of CPI = good if % difference of CPI is higher than the % difference of the good, then it's a (relatively) good time to buy it, and vice versa
+
+- Highlight one or two interesting findings, trends, takeaways, or features
+
+  - The woes of eggs being ridiculously expensive compared to both the CPI and relative to its price in the past + other goods even overtaking beef prices at one point) were not unfounded.
+
+**Wrap-up**
+
+- What you learned while building the dashboard
+
+  - know when to stop working; spending too much time for minimal gain/"reward"
+
+- Anything you’d improve or explore next time
+
+  - learn more about what kind of visualizations matter to people to be able to come up with more topics to explore
+
+**This project, presentation, or work (however one interprets it as) incorporates third-party materials used for informational and educational reference purposes only.\
+All copyrights, trademarks, and other intellectual property rights remain the property of their respective owners.**
+
+# Graph 1
+
+## Row 1
+
+```{r}
+#| title: "Item Price Percent Change vs CPI"
+
+# plot 1; linegraph comparing percentage change since specific start date (base 0) to GDP
+percentChangePlot <- ggplot(total_cleanData,
+                            aes(x = observation_date,
+                                y = percentComparedToOriginalValue,
+                                color = item,
+                                group = item,
+                                text = paste0(
+                                  "Item: ", item, "<br>",
+                                  "Date: ", format(observation_date, "%Y-%m"), "<br>",
+                                  "Change: ", round(percentComparedToOriginalValue, 2), "%"
+                                  )
+                                )
+                            ) +
+  geom_line() +
+  # geom_point() +
+  scale_color_manual(
+    values = c("eggs" = "#F4B400",
+               "milk" = "#4285F4",
+               "bread" = "#D9822B",
+               "coffee" = "#5C3A21",
+               "groundbeef" = "#DB4437",
+               "gasoline" = "#0F9D58"
+               )
+  ) +
+  scale_x_date(date_labels = "%Y-%m") +
+  scale_y_continuous(labels = function(x) paste0(x, "%")) +
+  labs(
+    title = "Item Price Percent Change Over Time compared to CPI (9/2016 ~ 9/2026)",
+    x = "Date",
+    y = "Price Percent Change",
+    color = "Item Type"
+  ) +
+  theme_minimal() +
+  ### transparency
+  theme(panel.background = element_rect(fill = "transparent"), plot.background = element_rect(fill = "transparent", color = NA))
+
+ggplotly(percentChangePlot, tooltip = "text") #%>%
+#   layout(xaxis = list(hoverformat = "%Y-%m"),
+#          hovermode = "x unified"
+#          )
+```
+
+# Graph 2
+
+```{r}
+#| title: "Item Price Change"
+# plot 2; linegraph comparing price change since specific start date
+percentChangePlot <- ggplot(### filter cpi out as its value does not correlate directly 1:1 to numeric price value
+                            ### does not modify used dataframe
+                            ###
+                            ### could use filter(!item_type %in% c("cpi", "cpi2"))
+                            ### instead if wanting to exclude more
+                            data = filter(total_cleanData, item != "cpi"),
+                            aes(x = observation_date,
+                                y = perPurchaseUnitPrice,
+                                color = item,
+                                group = item,
+                                text = paste0(
+                                  "Item: ", item, "<br>",
+                                  "Date: ", format(observation_date, "%Y-%m"), "<br>",
+                                  "Price: $", round(perPurchaseUnitPrice, 2)
+                                )
+                            )
+) +
+  geom_line() +
+  # geom_point() +
+  scale_color_manual(
+    values = c("eggs" = "#F4B400",
+               "milk" = "#4285F4",
+               "bread" = "#D9822B",
+               "coffee" = "#5C3A21",
+               "groundbeef" = "#DB4437",
+               "gasoline" = "#0F9D58"
+    )
+  ) +
+  ### not going to use    scale_x_date(date_labels = "%Y-%m") +
+  ### don't want month showing for x-axis; supposed to just give guideline
+  scale_x_date(date_labels = "%Y") +
+  scale_y_continuous(breaks = scales::breaks_pretty(n = 10),
+                     labels = function(x) paste0("$", x, ".00")) +
+  labs(
+    title = "Price Changes Over 10 Years (9/2016 ~ 9/2026)",
+    x = "Date",
+    y = "Price Change",
+    color = "Item Type"
+  ) +
+  theme_minimal() +
+  ### transparency
+  theme(panel.background = element_rect(fill = "transparent"), plot.background = element_rect(fill = "transparent", color = NA))
+
+ggplotly(percentChangePlot, tooltip = "text") #%>%
+#   layout(xaxis = list(hoverformat = "%Y-%m"),
+#          hovermode = "x unified"
+#          )
+```
+
+# Graph 3
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+
+### dataset for third graph
+graph3_dataSet <- bind_rows(eggs_cleanData, milk_cleanData, bread_cleanData, coffee_cleanData, groundbeef_cleanData, gasoline_cleanData, cpi_cleanData) %>%
+  group_by(item) %>%
+  ### SLICE() IS BORDERLINE USELESS HERE, BUT WILL HELP FOR PROCESSING SPEED FOR LARGER DATASETS; discards everything outside of the first and last rows
+  slice(1, n()) %>%
+  summarise(percentComparedToOriginalValue = 
+    last(percentComparedToOriginalValue) - first(percentComparedToOriginalValue)
+  ) %>%
+  mutate(comparison = case_when(
+    ### doesn't work since == "" is for comparing blank strings, not blank numeric
+    # is.na(percentComparedToOriginalValue) | percentComparedToOriginalValue == ""  ~ "missingValue",
+    is.na(percentComparedToOriginalValue) ~ "missingValue",
+    percentComparedToOriginalValue > 0 ~ "increase",
+    percentComparedToOriginalValue < 0 ~ "decrease",
+    percentComparedToOriginalValue == 0 ~ "neutral",
+    .default = "invalid"
+    )
+  ) %>%
+  ### forces NA values for the listed options to have them show up within the legend (blame plotly for being too good/automated), but not the data/graph itself
+  complete(comparison = factor(c("increase", "decrease", "neutral")))
+
+```
+
+```{r, echo = FALSE, warning = FALSE, message = FALSE}
+#| title: "Average % Change in Price"
+
+# plot 3: diverging horizontal bar chart displaying average % change in price from beginning selected year to ending selected year
+percentDifferencePlot <- ggplot(
+  graph3_dataSet,
+  aes(
+    x = percentComparedToOriginalValue,
+    y = item,
+    ### reorders legend
+    ### original code would just be   fill = comparison,
+    fill = factor(comparison, levels = c("increase", "neutral", "decrease")),
+    text = paste0(
+      "Item: ", item, "<br>",
+      "Total % Change: ", round(percentComparedToOriginalValue, 2), "%"
+    )
+  )
+) +
+  geom_col() +
+  geom_vline(xintercept = 0, color = "black", linewidth = 0.6) + # Center 0% baseline
+  scale_fill_manual(
+    values = c("increase" = "#2ca02c",
+               "decrease" = "#d62728",
+               "neutral" = "#808080")
+  ) +
+  scale_x_continuous(breaks = scales::breaks_pretty(n = 10),
+                     labels = function(x) paste0(x, "%")) +
+  labs(
+    title = "Relative Change Percentage per Selected Items (9/2016 ~ 9/2026)",
+    x = "Relative Change (%)",
+    # y = NULL, # Removes redundant y-axis label
+    fill = "Comparison"
+  ) +
+  theme_minimal() +
+  ### transparency
+  theme(panel.background = element_rect(fill = "transparent"), plot.background = element_rect(fill = "transparent", color = NA))
+
+ggplotly(percentDifferencePlot, tooltip = "text") %>%
+  layout(
+    # extra space at the bottom so the footnote doesn't overlap the x-axis label;
+    # larger number = more space
+    margin = list(b = 100),
+    annotations = list(
+      list(
+        x = 0,               # 0 = left-aligned, 1 = right-aligned, 0.5 = centered
+        y = -0.35,            # Negative value pushes it below the x-axis (adjust as needed); more negative = lower
+        text = "DISCLAIMER: Milk data only began being recorded starting from 4/1/2018",
+        showarrow = FALSE,   # Removes the default annotation pointer arrow
+        xref = "paper",      # Positions relative to the entire chart canvas (0 to 1)
+        yref = "paper",
+        xanchor = "left",    # Aligns text cleanly from the left edge
+        font = list(size = 11, color = "gray40")
+      )
+    )
+  )
+```
+
+# Data
+
+## Row 1
+
+```{r}
+#| content: valuebox
+#| title: "A"
+
+list(
+  icon = "egg",
+  color = "primary",
+  # value = nrow(candy),
+  value = 3.1 # number of rows in candy dataset (85)
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "B"
+
+list(
+  icon = "egg-fill",
+  color = "success",
+  value = 41 # number of rows in candy dataset (85)
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "C"
+
+list(
+  icon = "egg-fried",
+  color = "info",
+  value = 59 # number of rows in candy dataset (85)
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: "D"
+
+list(
+  icon = "award",
+  color = "danger",
+  value = 26 # number of rows in candy dataset (85)
+)
+```
+
+## Row 2
+
+```{r, eval = FALSE, echo = FALSE, warning = FALSE, message = FALSE}
+#| Title: "Table of All Candies"
+
+####### OLD CODE FOR REFERENECE FOR KNITR / KABLE TABLE
+
+### without piping; just displays raw candySorted dataframe
+# knitr::kable(candySorted,
+#              col.names = c("Candy",
+#                            "Type",
+#                            "Win %",
+#                            "Sugar %",
+#                            "Price %")
+#              )
+
+candySorted %>%
+  mutate(winpercent = round(winpercent, 2),
+         sugarpercent = round(sugarpercent * 100, 2),
+         pricepercent = round(pricepercent * 100, 2)
+  ) %>%
+  knitr::kable(,
+               col.names = c("Candy",
+                             "Type",
+                             "Win %",
+                             "Sugar %",
+                             "Price %"),
+               caption = "All Candies"
+  )
+
+##### AMBER CLEAN METHOD
+# sortedCandy |>
+#   arrange(desc(winpercent)) |>
+#   transmute(
+#     Candy          = competitorname,
+#     Type           = type,
+#     `Win %`        = round(winpercent, 1),
+#     `Sugar pctile` = round(sugarpercent * 100),
+#     `Price pctile` = round(pricepercent * 100)) |>
+#   knitr::kable()
+```
+
+```{r}
+
+# install.packages("DT")
+
+library(DT)
+
+# Combine two datasets with an identifier column
+dupe_total_cleanData <- total_cleanData %>%
+  relocate(item) %>%
+  mutate(observation_date = as.factor(format(as.Date(observation_date), "%Y-%m")),
+         perPurchaseUnitPrice = round(perPurchaseUnitPrice, 2),
+         percentComparedToOriginalValue = round(percentComparedToOriginalValue, 2), "%") %>%
+  mutate(item = as.factor(item)) %>% # Factor creates a dropdown filter in DT
+  rename(
+    'Item' = item,
+    'Date' = observation_date,
+    'Price' = perPurchaseUnitPrice,
+    '% Diff from ' = percentComparedToOriginalValue
+  )
+  
+
+# Render interactive table with a top filter bar
+datatable(dupe_total_cleanData, filter = "top") %>%
+  formatCurrency(columns = "Price", currency = "$", digits = 2)
+
+
+# dupe_total_cleanData <- total_cleanData %>%
+#   # Convert the identifier column to a factor to enable a dropdown menu
+#   mutate(item = as.factor(item)) |>
+#   # Optional: drop any other unwanted columns just like before
+#   select(-unwanted_col) |>
+#   # Render interactive table with top filter boxes
+#   datatable(
+#     filter = "top",
+#     rownames = FALSE
+#   )
+```
