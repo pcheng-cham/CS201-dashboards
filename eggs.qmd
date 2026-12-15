@@ -129,14 +129,32 @@ gasoline_cleanData <- gasoline_rawData %>%
   mutate(percentComparedToOriginalValue =
            ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
 
-cpi_rawData <- read_csv("data/cpi_AUCSL_PC1.csv")
+
+##### WRONG DATASET
+### lookup: difference between FRED CPI series "CPIAUCSL_PC1" vs "CPIAUCSL"
+### tldr: CPIAUCSL_PC1 = % difference compared to the previous year
+###     : CPIAUCSL  = actual price on that date
+#' ----
+# cpi_rawData <- read_csv("data/cpi_AUCSL_PC1.csv")
+# cpi_cleanData <- cpi_rawData %>%
+#   filter(observation_date >= "2016-09-01",
+#          observation_date <= "2026-09-01") %>%
+#   mutate(item = "cpi") %>%
+#   rename(perPurchaseUnitPrice = CPIAUCSL_PC1) %>%
+#   mutate(percentComparedToOriginalValue =
+#            ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+#' ----
+
+##### CORRECT DATASET
+cpi_rawData <- read_csv("data/cpi_AUCSL.csv")
 cpi_cleanData <- cpi_rawData %>%
   filter(observation_date >= "2016-09-01",
          observation_date <= "2026-09-01") %>%
   mutate(item = "cpi") %>%
-  rename(perPurchaseUnitPrice = CPIAUCSL_PC1) %>%
+  rename(perPurchaseUnitPrice = CPIAUCSL) %>%
   mutate(percentComparedToOriginalValue =
            ((perPurchaseUnitPrice / first(perPurchaseUnitPrice)) - 1) * 100)
+
 
 ### combining all datasets
 total_cleanData <- bind_rows(eggs_cleanData, milk_cleanData, bread_cleanData, coffee_cleanData, groundbeef_cleanData, gasoline_cleanData, cpi_cleanData)
